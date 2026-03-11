@@ -251,9 +251,9 @@ async def send_report(report_id: str):
         
         # Send email using Resend
         email_params = {
-            "from": "Reportes de Trabajo <onboarding@resend.dev>",
+            "from": "HECOS Renovations <onboarding@resend.dev>",
             "to": [report.get("boss_email")],
-            "subject": f"Reporte de Trabajo - {report.get('date', 'Sin fecha')}",
+            "subject": f"HECOS Renovations - Reporte de Trabajo - {report.get('date', 'Sin fecha')}",
             "html": html_content,
         }
         
