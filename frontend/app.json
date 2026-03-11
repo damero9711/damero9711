@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "Reportes de Trabajo",
-    "slug": "work-reports",
+    "name": "HECOS Renovations",
+    "slug": "hecos-renovations",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/app-image.png",
-    "scheme": "workreports",
+    "icon": "./assets/images/company-logo.png",
+    "scheme": "hecosrenovations",
     "userInterfaceStyle": "dark",
     "newArchEnabled": true,
     "ios": {
@@ -17,7 +17,7 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/images/app-image.png",
+        "foregroundImage": "./assets/images/company-logo.png",
         "backgroundColor": "#0f0f1a"
       },
       "permissions": [
@@ -29,7 +29,7 @@
     "web": {
       "bundler": "metro",
       "output": "static",
-      "favicon": "./assets/images/app-image.png"
+      "favicon": "./assets/images/company-logo.png"
     },
     "plugins": [
       "expo-router",
