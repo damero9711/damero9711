@@ -1,21 +1,23 @@
 {
   "expo": {
-    "name": "HECOS Renovations",
+    "name": "Hecos",
     "slug": "hecos-renovations",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/company-logo.png",
-    "scheme": "hecosrenovations",
+    "scheme": "hecos",
     "userInterfaceStyle": "dark",
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
+      "bundleIdentifier": "com.hecos.renovations",
       "infoPlist": {
         "NSCameraUsageDescription": "Tomar fotos de tu trabajo",
         "NSPhotoLibraryUsageDescription": "Seleccionar fotos de galería"
       }
     },
     "android": {
+      "package": "com.hecos.renovations",
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/company-logo.png",
         "backgroundColor": "#0f0f1a"
