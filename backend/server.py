@@ -173,7 +173,7 @@ async def send_report(report_id: str):
         photos_count = len(photos)
         
         # Company logo URL (hosted externally)
-        logo_url = "https://customer-assets.emergentagent.com/job_f25807dc-67e9-4464-90f0-05a033c8fd43/artifacts/wpm3yyd9_IMG_1253.jpeg"
+        logo_url = "https://customer-assets.emergentagent.com/job_f25807dc-67e9-4464-90f0-05a033c8fd43/artifacts/bbtdzv6w_IMG_1254.jpeg"
         
         # Create HTML email body
         html_content = f"""
