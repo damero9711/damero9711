@@ -266,13 +266,13 @@ metadata:
   run_ui: false
 
 test_plan:
-  current_focus:
-    - "POST /api/reports - Crear nuevo reporte con fotos"
-    - "POST /api/reports/{report_id}/send - Enviar reporte por email"
+  current_focus: []
   stuck_tasks: []
-  test_all: true
+  test_all: false
   test_priority: "high_first"
 
 agent_communication:
   - agent: "main"
     message: "Backend y frontend implementados. Todos los endpoints están listos. El servicio de email usa Resend API. Por favor probar todos los endpoints del backend, especialmente la creación de reportes con fotos en base64 y el envío de emails."
+  - agent: "testing"
+    message: "✅ BACKEND TESTING COMPLETADO: Todos los 8 endpoints principales funcionan correctamente. CRUD completo de reportes, configuración de settings, y envío de emails con Resend API verificado. Nota importante: Resend requiere dominio verificado para emails externos - actualmente funciona solo con o.mejiahs@gmail.com. También probé endpoint adicional GET /api/reports/summary/monthly que funciona correctamente."
