@@ -14,8 +14,8 @@ import os
 # Get backend URL from frontend .env
 BACKEND_URL = "https://workday-snapshot.preview.emergentagent.com/api"
 
-# Test data
-BOSS_EMAIL = "jefe.construccion@empresa.com"
+# Test data - Using verified email for Resend testing
+BOSS_EMAIL = "o.mejiahs@gmail.com"  # Verified email for Resend
 WORKER_NAME = "Carlos Martinez"
 
 # Small valid base64 image (1x1 pixel red PNG)
