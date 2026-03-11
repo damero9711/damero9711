@@ -292,6 +292,16 @@ export default function NewReport() {
               />
             </View>
             <View style={[styles.inputWithIcon, { marginTop: 12 }]}>
+              <Ionicons name="map" size={20} color="#4CAF50" />
+              <TextInput
+                style={styles.inputField}
+                placeholder="Dirección línea 2 (opcional)..."
+                placeholderTextColor="#666"
+                value={addressLine2}
+                onChangeText={setAddressLine2}
+              />
+            </View>
+            <View style={[styles.inputWithIcon, { marginTop: 12 }]}>
               <Ionicons name="home" size={20} color="#4CAF50" />
               <TextInput
                 style={styles.inputField}
