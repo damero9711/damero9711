@@ -20,8 +20,8 @@ const headerStyles = StyleSheet.create({
     justifyContent: "center",
   },
   logo: {
-    height: 40,
-    width: 180,
+    height: 55,
+    width: 220,
   },
 });
 
