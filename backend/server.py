@@ -210,6 +210,10 @@ async def send_report(report_id: str):
                 <p>Fecha: {report.get('date', 'Sin fecha')}</p>
             </div>
             <div class="content">
+                <h2>Ubicación del trabajo:</h2>
+                <p><strong>Dirección:</strong> {report.get('address', 'No especificada')}</p>
+                <p><strong>Unidad/Apartamento:</strong> {report.get('unit_number', 'No especificado')}</p>
+                
                 <h2>Descripción del trabajo:</h2>
                 <p>{report.get('description', 'Sin descripción')}</p>
                 
