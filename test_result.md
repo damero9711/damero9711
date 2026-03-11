@@ -111,11 +111,14 @@ backend:
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: true
         agent: "main"
         comment: "Endpoint implementado y probado con curl"
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Endpoint funciona correctamente. Retorna boss_email y updated_at. Status 200 OK."
 
   - task: "POST /api/settings - Guardar email del jefe"
     implemented: true
@@ -123,23 +126,29 @@ backend:
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: true
         agent: "main"
         comment: "Endpoint implementado y probado con curl"
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Endpoint funciona correctamente. Guarda email del jefe y retorna confirmación. Status 200 OK."
 
   - task: "POST /api/reports - Crear nuevo reporte con fotos"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Endpoint implementado, necesita testing con fotos en base64"
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Endpoint funciona correctamente. Crea reportes con fotos en base64, descripción y fecha. Retorna ID del reporte. Status 200 OK."
 
   - task: "GET /api/reports - Obtener reportes filtrados por mes/año"
     implemented: true
@@ -147,47 +156,59 @@ backend:
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: true
         agent: "main"
         comment: "Endpoint implementado y probado con curl"
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Endpoint funciona correctamente. Retorna lista de reportes, filtros por mes/año funcionan. Status 200 OK."
 
   - task: "GET /api/reports/{report_id} - Obtener detalle de reporte"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Endpoint implementado, necesita testing"
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Endpoint funciona correctamente. Retorna detalle completo del reporte incluyendo fotos. Status 200 OK."
 
   - task: "POST /api/reports/{report_id}/send - Enviar reporte por email usando Resend"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Endpoint implementado con Resend API, necesita testing de envío real"
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Endpoint funciona correctamente. Envía emails con Resend API, incluye fotos como attachments, actualiza status sent=true. NOTA: Resend requiere dominio verificado para emails externos, funciona con o.mejiahs@gmail.com. Status 200 OK."
 
   - task: "DELETE /api/reports/{report_id} - Eliminar reporte"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "low"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Endpoint implementado, necesita testing"
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Endpoint funciona correctamente. Elimina reportes por ID. Status 200 OK."
 
 frontend:
   - task: "Pantalla Nuevo Reporte - Tomar/seleccionar fotos, descripción, fecha"
