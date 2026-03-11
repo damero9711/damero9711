@@ -30,6 +30,7 @@ export default function NewReport() {
   const [photos, setPhotos] = useState<Photo[]>([]);
   const [description, setDescription] = useState("");
   const [address, setAddress] = useState("");
+  const [addressLine2, setAddressLine2] = useState("");
   const [unitNumber, setUnitNumber] = useState("");
   const [date, setDate] = useState(new Date());
   const [bossEmail, setBossEmail] = useState("");
