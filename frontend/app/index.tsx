@@ -161,6 +161,8 @@ export default function NewReport() {
       const reportData = {
         date: format(date, "yyyy-MM-dd"),
         description: description,
+        address: address + (addressLine2 ? ", " + addressLine2 : ""),
+        unit_number: unitNumber,
         photos: photos.map((p) => ({
           base64_data: p.base64_data,
           description: p.description,
