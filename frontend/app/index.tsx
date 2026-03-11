@@ -278,6 +278,31 @@ export default function NewReport() {
             )}
           </View>
 
+          {/* Address Section */}
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>Ubicación del trabajo</Text>
+            <View style={styles.inputWithIcon}>
+              <Ionicons name="location" size={20} color="#4CAF50" />
+              <TextInput
+                style={styles.inputField}
+                placeholder="Dirección del trabajo..."
+                placeholderTextColor="#666"
+                value={address}
+                onChangeText={setAddress}
+              />
+            </View>
+            <View style={[styles.inputWithIcon, { marginTop: 12 }]}>
+              <Ionicons name="home" size={20} color="#4CAF50" />
+              <TextInput
+                style={styles.inputField}
+                placeholder="Número de unidad / apartamento..."
+                placeholderTextColor="#666"
+                value={unitNumber}
+                onChangeText={setUnitNumber}
+              />
+            </View>
+          </View>
+
           {/* Photos Section */}
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>
