@@ -182,7 +182,7 @@ async def send_report(report_id: str):
             <style>
                 body {{ font-family: Arial, sans-serif; padding: 20px; background-color: #f5f5f5; }}
                 .email-container {{ max-width: 600px; margin: 0 auto; background-color: white; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }}
-                .logo-header {{ background-color: #0f0f1a; padding: 20px; text-align: center; }}
+                .logo-header {{ background-color: #ffffff; padding: 20px; text-align: center; }}
                 .logo-header img {{ max-width: 250px; height: auto; }}
                 .header {{ background-color: #4CAF50; color: white; padding: 20px; text-align: center; }}
                 .content {{ padding: 20px; }}
