@@ -11,6 +11,11 @@ import uuid
 from datetime import datetime
 import resend
 import base64
+from io import BytesIO
+from fpdf import FPDF
+from PIL import Image
+import tempfile
+import requests
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
