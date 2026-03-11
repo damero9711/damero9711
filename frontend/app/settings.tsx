@@ -186,8 +186,9 @@ export default function Settings() {
 
           {/* App Info */}
           <View style={styles.appInfo}>
-            <Text style={styles.appInfoTitle}>Reportes de Trabajo</Text>
+            <Text style={styles.appInfoTitle}>HECOS Renovations</Text>
             <Text style={styles.appInfoVersion}>Versión 1.0.0</Text>
+            <Text style={styles.appInfoSlogan}>We transform your spaces into your favorite places</Text>
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
@@ -295,12 +296,19 @@ const styles = StyleSheet.create({
     paddingBottom: 30,
   },
   appInfoTitle: {
-    color: "#888",
-    fontSize: 14,
+    color: "#4CAF50",
+    fontSize: 16,
+    fontWeight: "bold",
   },
   appInfoVersion: {
     color: "#555",
     fontSize: 12,
     marginTop: 4,
+  },
+  appInfoSlogan: {
+    color: "#888",
+    fontSize: 11,
+    marginTop: 8,
+    fontStyle: "italic",
   },
 });
