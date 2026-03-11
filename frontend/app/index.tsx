@@ -206,6 +206,9 @@ export default function NewReport() {
       // Reset form
       setPhotos([]);
       setDescription("");
+      setAddress("");
+      setAddressLine2("");
+      setUnitNumber("");
       setDate(new Date());
     } catch (error: any) {
       Alert.alert("Error", error.message || "No se pudo enviar el reporte");
