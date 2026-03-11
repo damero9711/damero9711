@@ -172,22 +172,33 @@ async def send_report(report_id: str):
         photos = report.get("photos", [])
         photos_count = len(photos)
         
+        # Company logo URL (hosted externally)
+        logo_url = "https://customer-assets.emergentagent.com/job_f25807dc-67e9-4464-90f0-05a033c8fd43/artifacts/wpm3yyd9_IMG_1253.jpeg"
+        
         # Create HTML email body
         html_content = f"""
         <html>
         <head>
             <style>
-                body {{ font-family: Arial, sans-serif; padding: 20px; }}
+                body {{ font-family: Arial, sans-serif; padding: 20px; background-color: #f5f5f5; }}
+                .email-container {{ max-width: 600px; margin: 0 auto; background-color: white; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }}
+                .logo-header {{ background-color: #0f0f1a; padding: 20px; text-align: center; }}
+                .logo-header img {{ max-width: 250px; height: auto; }}
                 .header {{ background-color: #4CAF50; color: white; padding: 20px; text-align: center; }}
                 .content {{ padding: 20px; }}
                 .photo-grid {{ display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }}
                 .photo-item {{ max-width: 300px; }}
                 .photo-item img {{ width: 100%; border-radius: 8px; }}
                 .photo-desc {{ font-size: 12px; color: #666; margin-top: 5px; }}
-                .footer {{ margin-top: 30px; padding-top: 20px; border-top: 1px solid #ddd; color: #888; font-size: 12px; }}
+                .footer {{ margin-top: 30px; padding: 20px; background-color: #0f0f1a; color: #888; font-size: 12px; text-align: center; }}
+                .footer img {{ max-width: 150px; margin-bottom: 10px; }}
             </style>
         </head>
         <body>
+            <div class="email-container">
+            <div class="logo-header">
+                <img src="{logo_url}" alt="HECOS Renovations" />
+            </div>
             <div class="header">
                 <h1>Reporte de Trabajo</h1>
                 <p>Fecha: {report.get('date', 'Sin fecha')}</p>
