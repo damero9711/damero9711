@@ -105,6 +105,8 @@ async def create_report(report_data: WorkReportCreate):
         report = WorkReport(
             date=report_data.date,
             description=report_data.description,
+            address=report_data.address,
+            unit_number=report_data.unit_number,
             photos=[p.dict() for p in photos],
             boss_email=report_data.boss_email,
             sent=False
