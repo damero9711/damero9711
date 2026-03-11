@@ -18,10 +18,11 @@ const headerStyles = StyleSheet.create({
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
+    paddingHorizontal: 10,
   },
   logo: {
-    height: 55,
-    width: 220,
+    height: 50,
+    width: 280,
   },
 });
 
@@ -42,8 +43,8 @@ export default function Layout() {
             height: Platform.OS === "ios" ? 85 : 65,
           },
           headerStyle: {
-            backgroundColor: "#1a1a2e",
-            height: Platform.OS === "ios" ? 100 : 80,
+            backgroundColor: "#ffffff",
+            height: Platform.OS === "ios" ? 110 : 90,
           },
           headerTintColor: "#fff",
           headerTitleStyle: {
