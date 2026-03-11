@@ -39,6 +39,8 @@ class WorkReport(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     date: str  # Format: YYYY-MM-DD
     description: str
+    address: str = ""  # Dirección del trabajo
+    unit_number: str = ""  # Número de unidad/apartamento
     photos: List[Photo] = []
     boss_email: str
     sent: bool = False
@@ -48,6 +50,8 @@ class WorkReport(BaseModel):
 class WorkReportCreate(BaseModel):
     date: str
     description: str
+    address: str = ""
+    unit_number: str = ""
     photos: List[dict] = []  # Each photo has base64_data and optional description
     boss_email: str
 
