@@ -582,4 +582,17 @@ const styles = StyleSheet.create({
     fontSize: 17,
     fontWeight: "bold",
   },
+  inputWithIcon: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#1a1a2e",
+    padding: 16,
+    borderRadius: 12,
+    gap: 12,
+  },
+  inputField: {
+    flex: 1,
+    color: "#fff",
+    fontSize: 15,
+  },
 });
