@@ -1,7 +1,29 @@
 import { Tabs } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { Platform, StatusBar } from "react-native";
+import { Platform, StatusBar, View, Image, StyleSheet } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
+
+const LogoHeader = () => (
+  <View style={headerStyles.container}>
+    <Image
+      source={require("../assets/images/company-logo.png")}
+      style={headerStyles.logo}
+      resizeMode="contain"
+    />
+  </View>
+);
+
+const headerStyles = StyleSheet.create({
+  container: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  logo: {
+    height: 40,
+    width: 180,
+  },
+});
 
 export default function Layout() {
   return (
@@ -21,11 +43,13 @@ export default function Layout() {
           },
           headerStyle: {
             backgroundColor: "#1a1a2e",
+            height: Platform.OS === "ios" ? 100 : 80,
           },
           headerTintColor: "#fff",
           headerTitleStyle: {
             fontWeight: "bold",
           },
+          headerTitle: () => <LogoHeader />,
         }}
       >
         <Tabs.Screen
