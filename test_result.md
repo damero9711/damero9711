@@ -101,3 +101,157 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+user_problem_statement: "App para reportes de trabajo con fotos que se envían por email al jefe. Permite tomar hasta 10 fotos, agregar descripción, seleccionar fecha y enviar por correo usando Resend. Incluye historial mensual y configuración del email del jefe."
+
+backend:
+  - task: "GET /api/settings - Obtener configuración del email del jefe"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Endpoint implementado y probado con curl"
+
+  - task: "POST /api/settings - Guardar email del jefe"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Endpoint implementado y probado con curl"
+
+  - task: "POST /api/reports - Crear nuevo reporte con fotos"
+    implemented: true
+    working: "NA"
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Endpoint implementado, necesita testing con fotos en base64"
+
+  - task: "GET /api/reports - Obtener reportes filtrados por mes/año"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Endpoint implementado y probado con curl"
+
+  - task: "GET /api/reports/{report_id} - Obtener detalle de reporte"
+    implemented: true
+    working: "NA"
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Endpoint implementado, necesita testing"
+
+  - task: "POST /api/reports/{report_id}/send - Enviar reporte por email usando Resend"
+    implemented: true
+    working: "NA"
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Endpoint implementado con Resend API, necesita testing de envío real"
+
+  - task: "DELETE /api/reports/{report_id} - Eliminar reporte"
+    implemented: true
+    working: "NA"
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "low"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Endpoint implementado, necesita testing"
+
+frontend:
+  - task: "Pantalla Nuevo Reporte - Tomar/seleccionar fotos, descripción, fecha"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/app/index.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "UI implementada con expo-image-picker"
+
+  - task: "Pantalla Historial - Ver reportes por mes/año"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/app/history.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "UI implementada con selectores de mes/año"
+
+  - task: "Pantalla Configuración - Guardar email del jefe"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/app/settings.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "UI implementada con validación de email"
+
+  - task: "Pantalla Detalle Reporte - Ver fotos, descripción, reenviar/eliminar"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/app/report/[id].tsx"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "UI implementada con galería de fotos"
+
+metadata:
+  created_by: "main_agent"
+  version: "1.0"
+  test_sequence: 1
+  run_ui: false
+
+test_plan:
+  current_focus:
+    - "POST /api/reports - Crear nuevo reporte con fotos"
+    - "POST /api/reports/{report_id}/send - Enviar reporte por email"
+  stuck_tasks: []
+  test_all: true
+  test_priority: "high_first"
+
+agent_communication:
+  - agent: "main"
+    message: "Backend y frontend implementados. Todos los endpoints están listos. El servicio de email usa Resend API. Por favor probar todos los endpoints del backend, especialmente la creación de reportes con fotos en base64 y el envío de emails."
