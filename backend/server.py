@@ -240,11 +240,14 @@ async def send_report(report_id: str):
                 </div>
             </div>
             <div class="footer">
-                <p>Este reporte fue enviado automáticamente desde la App de Reportes de Trabajo.</p>
+                <img src="{logo_url}" alt="HECOS Renovations" />
+                <p>Este reporte fue enviado desde la App de HECOS Renovations.</p>
+                <p>We transform your spaces into your favorite places</p>
+            </div>
             </div>
         </body>
         </html>
-        """
+        """.format(logo_url=logo_url)
         
         # Send email using Resend
         email_params = {
