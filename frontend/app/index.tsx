@@ -29,6 +29,8 @@ interface Photo {
 export default function NewReport() {
   const [photos, setPhotos] = useState<Photo[]>([]);
   const [description, setDescription] = useState("");
+  const [address, setAddress] = useState("");
+  const [unitNumber, setUnitNumber] = useState("");
   const [date, setDate] = useState(new Date());
   const [bossEmail, setBossEmail] = useState("");
   const [loading, setLoading] = useState(false);
