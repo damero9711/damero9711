@@ -214,31 +214,11 @@ export default function History() {
               </Text>
 
               <View style={styles.reportFooter}>
-                <View style={styles.photosPreview}>
-                  {report.photos.slice(0, 3).map((photo, index) => (
-                    <Image
-                      key={photo.id || index}
-                      source={{ uri: photo.base64_data }}
-                      style={[
-                        styles.previewImage,
-                        { marginLeft: index > 0 ? -15 : 0 },
-                      ]}
-                    />
-                  ))}
-                  {report.photos.length > 3 && (
-                    <View style={[styles.previewImage, styles.morePhotos]}>
-                      <Text style={styles.morePhotosText}>
-                        +{report.photos.length - 3}
-                      </Text>
-                    </View>
-                  )}
+                <View style={styles.photosIndicator}>
+                  <Ionicons name="images" size={20} color="#4CAF50" />
+                  <Text style={styles.photosIndicatorText}>Ver fotos</Text>
                 </View>
-                <View style={styles.photoCount}>
-                  <Ionicons name="images" size={14} color="#888" />
-                  <Text style={styles.photoCountText}>
-                    {report.photos.length} fotos
-                  </Text>
-                </View>
+                <Ionicons name="chevron-forward" size={20} color="#666" />
               </View>
             </TouchableOpacity>
           ))
