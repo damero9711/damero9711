@@ -185,8 +185,8 @@ async def send_report(report_id: str):
         photos = report.get("photos", [])
         photos_count = len(photos)
         
-        # Company logo URL (hosted externally)
-        logo_url = "https://customer-assets.emergentagent.com/job_f25807dc-67e9-4464-90f0-05a033c8fd43/artifacts/bbtdzv6w_IMG_1254.jpeg"
+        # Company logo URL from environment
+        logo_url = os.environ.get('COMPANY_LOGO_URL', 'https://customer-assets.emergentagent.com/job_f25807dc-67e9-4464-90f0-05a033c8fd43/artifacts/bbtdzv6w_IMG_1254.jpeg')
         
         # Generate PDF report
         pdf_content = generate_pdf_report(report, logo_url)
