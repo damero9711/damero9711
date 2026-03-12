@@ -368,35 +368,14 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     alignItems: "center",
   },
-  photosPreview: {
+  photosIndicator: {
     flexDirection: "row",
     alignItems: "center",
+    gap: 8,
   },
-  previewImage: {
-    width: 36,
-    height: 36,
-    borderRadius: 8,
-    borderWidth: 2,
-    borderColor: "#1a1a2e",
-  },
-  morePhotos: {
-    backgroundColor: "#333",
-    alignItems: "center",
-    justifyContent: "center",
-    marginLeft: -15,
-  },
-  morePhotosText: {
-    color: "#fff",
-    fontSize: 11,
-    fontWeight: "bold",
-  },
-  photoCount: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 4,
-  },
-  photoCountText: {
-    color: "#888",
-    fontSize: 12,
+  photosIndicatorText: {
+    color: "#4CAF50",
+    fontSize: 14,
+    fontWeight: "500",
   },
 });
