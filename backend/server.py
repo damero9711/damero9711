@@ -132,12 +132,14 @@ async def get_reports(month: Optional[int] = None, year: Optional[int] = None):
             month_str = f"{year}-{str(month).zfill(2)}"
             query["date"] = {"$regex": f"^{month_str}"}
         
-        reports = await db.reports.find(query).sort("date", -1).to_list(1000)
+        # Exclude photos from list view for better performance
+        reports = await db.reports.find(query, {"photos": 0}).sort("date", -1).limit(100).to_list(100)
         
         # Convert ObjectId to string and format response
         result = []
         for report in reports:
             report["_id"] = str(report["_id"])
+            report["photos"] = []  # Empty photos array for list view
             result.append(report)
         
         return result
